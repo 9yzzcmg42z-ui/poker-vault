@@ -4882,6 +4882,14 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
               </div>
 
               <div class="filter-field">
+                <label for="leaderboardPlayers">Players</label>
+                <select id="leaderboardPlayers">
+                  <option value="active">Active (on roster, played in last 10 games)</option>
+                  <option value="all">Everyone</option>
+                </select>
+              </div>
+
+              <div class="filter-field">
                 <label for="leaderboardMinGames">Minimum games</label>
                 <input
                   id="leaderboardMinGames"
@@ -5109,6 +5117,9 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
       let leaderboardEndDate = "";
       let leaderboardMinGames = Number(localStorage.getItem("poker-vault-lb-min-games")) || 0;
       let leaderboardActiveDays = Number(localStorage.getItem("poker-vault-lb-active-days")) || 0;
+      // Default: only roster players seen in the group's last 10 games.
+      let leaderboardShowAll = localStorage.getItem("poker-vault-lb-players") === "all";
+      const LB_RECENT_GAMES = 10;
       let expandedLeaderboardPlayerId = null;
       let lbShowAll = false;
       let lbPlayersCache = [];
@@ -8965,6 +8976,39 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
           return;
         }
 
+        // Who counts as active: looked up separately so date filters do not
+        // change what "last 10 games" means.
+        let recentPlayerIds = null;
+
+        if (!leaderboardShowAll) {
+          const recent = await supabase
+            .from("games")
+            .select("id, game_entries ( group_player_id )")
+            .eq("group_id", groupId)
+            .eq("status", "completed")
+            .order("played_at", { ascending: false })
+            .order("id", { ascending: false })
+            .limit(LB_RECENT_GAMES);
+
+          if (token !== leaderboardLoadToken) return;
+
+          if (recent.error) {
+            console.warn("Could not load recent games:", recent.error.message);
+          } else {
+            recentPlayerIds = new Set(
+              (recent.data || []).flatMap((game) =>
+                (game.game_entries || []).map((entry) => entry.group_player_id),
+              ),
+            );
+          }
+        }
+
+        // An empty roster usually means it failed to load, so skip that check.
+        const rosterIds =
+          !leaderboardShowAll && roster.length
+            ? new Set(roster.map((player) => player.id))
+            : null;
+
         const totalsByPlayer = new Map();
 
         (games || []).forEach((game) => {
@@ -9029,6 +9073,8 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
 
         const eligiblePlayers = Array.from(totalsByPlayer.values()).filter(
           (player) =>
+            (!rosterIds || rosterIds.has(player.player_id)) &&
+            (!recentPlayerIds || recentPlayerIds.has(player.player_id)) &&
             player.games_played >= leaderboardMinGames &&
             (activeCutoff === null ||
               player.sessions.some(
@@ -9186,7 +9232,9 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
             ${
               hasMinimumGamesFilter
                 ? `No players have at least ${leaderboardMinGames} completed games in the selected period.`
-                : "Add players and close completed games to build rankings."
+                : leaderboardShowAll
+                  ? "Add players and close completed games to build rankings."
+                  : `No roster players have played in the last ${LB_RECENT_GAMES} games for this period. Choose Everyone under Filters to see all players.`
             }
           </p>
         `;
@@ -10561,6 +10609,8 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
           period = `games through ${leaderboardEndDate}`;
         }
 
+        if (!leaderboardShowAll) period += "; active players only";
+
         if (leaderboardMinGames > 0) {
           return `${period}; players with at least ${leaderboardMinGames} games`;
         }
@@ -10818,6 +10868,8 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
           leaderboardStartDate = "";
           leaderboardEndDate = "";
           leaderboardMinGames = 0;
+          leaderboardShowAll = false;
+          try { localStorage.removeItem("poker-vault-lb-players"); } catch {}
 
           document.getElementById("leaderboardStartDate").value = "";
           document.getElementById("leaderboardEndDate").value = "";
@@ -12208,7 +12260,9 @@ document
           button.setAttribute("aria-pressed", String(on));
         });
 
-        const count = (leaderboardMinGames > 0 ? 1 : 0) + (leaderboardActiveDays > 0 ? 1 : 0) + (key ? 0 : 1);
+        document.getElementById("leaderboardPlayers").value = leaderboardShowAll ? "all" : "active";
+
+        const count = (leaderboardShowAll ? 1 : 0) + (leaderboardMinGames > 0 ? 1 : 0) + (leaderboardActiveDays > 0 ? 1 : 0) + (key ? 0 : 1);
         const filtersButton = document.getElementById("toggleLbFiltersButton");
         filtersButton.dataset.count = count ? String(count) : "";
         filtersButton.setAttribute("aria-label", count ? `Filters, ${count} active` : "Filters");
@@ -12227,6 +12281,14 @@ document
       ["applyLeaderboardFilterButton", "clearLeaderboardFilterButton"].forEach((id) =>
         document.getElementById(id).addEventListener("click", syncLeaderboardFilterUI),
       );
+
+      // Applies as soon as it changes, and is remembered on this device.
+      document.getElementById("leaderboardPlayers").addEventListener("change", async (event) => {
+        leaderboardShowAll = event.target.value === "all";
+        try { localStorage.setItem("poker-vault-lb-players", event.target.value); } catch {}
+        syncLeaderboardFilterUI();
+        await loadLeaderboard();
+      });
 
       document.getElementById("toggleLbFiltersButton").addEventListener("click", (event) => {
         const hidden = document.getElementById("leaderboardFilterPanel").classList.toggle("hidden");

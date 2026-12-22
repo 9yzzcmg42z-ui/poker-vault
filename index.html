@@ -4101,6 +4101,13 @@ button.compact-player-name{font-family:var(--font-display);font-size:1.12rem;fon
   border-color:var(--loss) !important;
   color:#fff;
 }
+
+/* Live game refresh: only shown while a game table is on screen */
+#refreshGameButton{display:inline-flex;align-items:center;gap:6px;min-height:36px;margin-left:7px;vertical-align:middle}
+#gamePanel .card:has(#gameWorkspace.hidden) #refreshGameButton{display:none}
+#refreshGameButton:disabled svg{animation:refresh-spin .8s linear infinite}
+@keyframes refresh-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){#refreshGameButton:disabled svg{animation:none}}
       /* Logo image */
 .brand-mark { width: 40px; height: 40px; }
 .brand-mark img {
@@ -4406,6 +4413,10 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
                   No group selected
                 </span>
                 <span class="game-status" id="gameStatusPill">Draft</span>
+                <button type="button" class="secondary small" id="refreshGameButton">
+                  <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66M20 4v5h-5"/></svg>
+                  <span>Refresh</span>
+                </button>
               </div>
             </div>
 
@@ -10410,6 +10421,65 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
           .subscribe();
       }
 
+      // Manual reload, for when a phone slept or the live connection dropped.
+      async function refreshLiveGame() {
+        const button = document.getElementById("refreshGameButton");
+        if (button.disabled || !selectedGroupId || !currentUser) return;
+        button.disabled = true;
+
+        try {
+          // Check the server first: the game may have closed or changed host.
+          const { data: live, error } = await supabase
+            .from("games")
+            .select("id, created_by")
+            .eq("group_id", selectedGroupId)
+            .eq("status", "draft")
+            .order("created_at", { ascending: false })
+            .limit(1)
+            .maybeSingle();
+
+          if (error) {
+            showToast(`Could not refresh: ${error.message}`, "error");
+            return;
+          }
+
+          if (!live) {
+            clearDraft();
+            resetActiveGameState();
+            subscribeToGroupGames(selectedGroupId);
+            showNoLiveGame("closed");
+            return;
+          }
+
+          // Save the host's pending edits so the reload cannot discard them.
+          if (live.id === activeGameId && live.created_by === currentUser.id) {
+            const editing = gameEntries.find((entry) => entry.isEditing);
+            if (editing) {
+              if (!(await saveEditingEntry(editing.playerId))) return;
+            } else if (draftDirty && gameEntries.length) {
+              if (!(await saveGame(false, false))) return;
+            }
+          }
+
+          // Drop the old channels so live updates reconnect cleanly.
+          if (gameSubscription) await supabase.removeChannel(gameSubscription);
+          if (expenseSubscription) await supabase.removeChannel(expenseSubscription);
+          gameSubscription = expenseSubscription = null;
+
+          const setupOpen = !document.getElementById("gameSetupFields").classList.contains("hidden");
+
+          await loadActiveGame(live.id);
+          if (activeGameId !== live.id) return;
+          subscribeToActiveGame(live.id);
+          if (canEditActiveGame()) setGameSetupCollapsed(!setupOpen);
+          showToast("Game refreshed.", "success");
+        } finally {
+          button.disabled = false;
+        }
+      }
+
+      document.getElementById("refreshGameButton").addEventListener("click", refreshLiveGame);
+
       async function openGameForViewing(gameId) {
         if (activeGameId === gameId && !canEditActiveGame()) {
           return;
@@ -13123,7 +13193,7 @@ document
       document.addEventListener("pointerdown", (event) => {
         const open = gameEntries.find((item) => item.isEditing);
         if (!open) return;
-        if (event.target.closest(".compact-game-row.editing, .modal-backdrop, .toast-region")) return;
+        if (event.target.closest(".compact-game-row.editing, .modal-backdrop, .toast-region, #refreshGameButton")) return;
 
         if (event.target.closest("[data-edit-row]")) {
           switchingRows = true;

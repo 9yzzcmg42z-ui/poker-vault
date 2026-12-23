@@ -3318,148 +3318,14 @@
           padding: 12px;
         }
       }
-      @media (max-width: 560px) {
-        /* Admin Console is a compact, self-contained table on mobile.
-           Unlike the group Users table, it must never force horizontal
-           scrolling. */
-        #adminConsoleSection #adminConsoleList .group-users-table-wrap {
-          width: 100%;
-          max-width: 100%;
-          overflow-x: hidden;
-        }
-
-        #adminConsoleSection #adminConsoleList .group-users-table {
-          width: 100%;
-          min-width: 0;
-          max-width: 100%;
-          table-layout: fixed;
-        }
-
-        #adminConsoleSection #adminConsoleList .group-users-table th,
-        #adminConsoleSection #adminConsoleList .group-users-table td {
-          padding: 8px 7px;
-          overflow: hidden;
-        }
-
-        #adminConsoleSection #adminConsoleList .group-users-table th:nth-child(1),
-        #adminConsoleSection #adminConsoleList .group-users-table td:nth-child(1) {
-          width: 50%;
-        }
-
-        #adminConsoleSection #adminConsoleList .group-users-table th:nth-child(2),
-        #adminConsoleSection #adminConsoleList .group-users-table td:nth-child(2) {
-          width: 25%;
-        }
-
-        #adminConsoleSection #adminConsoleList .group-users-table th:nth-child(3),
-        #adminConsoleSection #adminConsoleList .group-users-table td:nth-child(3) {
-          width: 25%;
-        }
-
-        #adminConsoleSection #adminConsoleList .group-user-email {
-          white-space: normal;
-          overflow-wrap: anywhere;
-          word-break: break-word;
-        }
-
-        #adminConsoleSection #adminConsoleList .app-role-badge {
-          max-width: 100%;
-          white-space: normal;
-          line-height: 1.15;
-          padding: 4px 6px;
-          font-size: .68rem;
-        }
-
-        #adminConsoleSection #adminConsoleList .small {
-          max-width: 100%;
-          padding: 6px 5px;
-          font-size: .68rem;
-          white-space: normal;
-          line-height: 1.15;
-        }
-      }
-
-      .admin-console-role-mobile { display: none; }
-
-      @media (max-width: 560px) {
-        #adminConsoleSection .admin-console-table-wrap {
-          overflow-x: hidden;
-        }
-
-        #adminConsoleSection .admin-console-table {
-          min-width: 0;
-          width: 100%;
-          table-layout: fixed;
-        }
-
-        #adminConsoleSection .admin-console-table thead {
-          display: none;
-        }
-
-        #adminConsoleSection .admin-console-table tbody,
-        #adminConsoleSection .admin-console-table tr,
-        #adminConsoleSection .admin-console-table td {
-          display: block;
-          width: 100%;
-        }
-
-        #adminConsoleSection .admin-console-table tr {
-          position: relative;
-          padding: 10px 8px;
-          border-bottom: 1px solid var(--line);
-        }
-
-        #adminConsoleSection .admin-console-table tr:last-child {
-          border-bottom: 0;
-        }
-
-        #adminConsoleSection .admin-console-table td {
-          border: 0;
-          padding: 0;
-        }
-
-        #adminConsoleSection .admin-console-table .admin-console-user {
-          padding-right: 112px;
-          overflow: visible;
-        }
-
-        #adminConsoleSection .admin-console-table .admin-console-user strong {
-          display: block;
-          font-size: .84rem;
-          line-height: 1.25;
-          overflow-wrap: anywhere;
-          word-break: break-word;
-        }
-
-        #adminConsoleSection .admin-console-role-mobile {
-          display: block;
-          margin-top: 3px;
-          border: 0;
-          padding: 0;
-          color: var(--muted);
-          font-size: .72rem;
-          font-weight: 600;
-          line-height: 1.2;
-        }
-
-        #adminConsoleSection .admin-console-role-desktop {
-          display: none;
-        }
-
-        #adminConsoleSection .admin-console-action {
-          position: absolute;
-          top: 50%;
-          right: 8px;
-          width: auto;
-          transform: translateY(-50%);
-        }
-
-        #adminConsoleSection .admin-console-action .small {
-          white-space: nowrap;
-          padding: 6px 8px;
-          font-size: .68rem;
-        }
-      }
+      .admin-list-rows { margin: 0; padding: 0; list-style: none; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); }
+      .admin-list-rows li { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 60px; padding: 9px 12px; }
+      .admin-list-rows li + li { border-top: 1px solid var(--line); }
+      .admin-who { flex: 1; min-width: 0; }
+      .admin-who strong, .admin-who span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .admin-who strong { font-size: 0.86rem; font-weight: 600; }
+      .admin-who span { margin-top: 2px; color: var(--muted); font-size: 0.76rem; }
+      .admin-list-rows button { flex: 0 0 auto; min-height: 36px; padding: 6px 12px; font-size: 0.78rem; }
 
       @media (max-width: 560px) {
         /* Leaderboard filters: keep each field on its own row so the date
@@ -4259,6 +4125,77 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
 :root[data-skin="felt"] .stat-key{background:linear-gradient(135deg,#0b3a28,#13533a)}
 :root[data-skin="felt"] .chip{--chip:#1f7a52}
 :root[data-skin="felt"] .banner-select option{background:var(--surface);color:var(--ink)}
+
+/* ===== Premium pass ===== */
+:root{--r-s:10px;--r-m:16px;--r-l:22px}
+button,input,select,.workspace-tab,.compact-icon-button,.quick-rebuy{border-radius:var(--r-s)}
+.stat,.item,.leaderboard-insight,.highlight-card,.lb-table,.history-game,.settle-list,.expense-list,.compact-game-list,.podium-card,.blind-timer{border-radius:var(--r-m)}
+.card,.modal{border-radius:var(--r-l)}
+.period-chip,.trend-chip{border-radius:999px}
+button,.workspace-tab,label,.stat strong,.compact-money,.lb-net,.podium-net,.settle-amount,.expense-amount{font-weight:600}
+input::placeholder{color:var(--muted)}
+.modal-backdrop,.profile-overlay{background:rgba(8,28,32,.55)}
+.link-button:hover{color:var(--green-2)}
+.summary.balance{display:block}
+.balance .stat-key{padding:18px;border-radius:var(--r-m);transition:background .4s}
+.balance .stat-key>span{display:block}
+.balance .stat-key strong{font-family:var(--font-display);font-size:2rem}
+.balance .stat-key[data-state="short"]{background:linear-gradient(135deg,#0f3a42,#17525c)}
+.balance .stat-key[data-state="balanced"]{background:linear-gradient(135deg,#7d5a22,#a67a31)}
+.balance-track{height:8px;margin-top:12px;overflow:hidden;border-radius:99px;background:rgba(255,255,255,.18)}
+.balance-track i{display:block;height:100%;background:#e0bd74;transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+[data-state="balanced"] .balance-track i{background:#fff}
+.balance-legend{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:10px 4px 0;color:var(--muted);font-size:.82rem}
+.balance-legend b{color:var(--ink);font-weight:600}
+.leaderboard-insights{grid-template-columns:1fr!important}
+@media(max-width:640px){.compact-game-row:not(.editing) .quick-rebuy{height:44px}}
+.workspace-tab.active{view-transition-name:active-tab}
+.profile-overlay,.tv-overlay{transition:opacity .22s,display .22s allow-discrete}
+.profile-sheet{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.profile-overlay[hidden],.tv-overlay[hidden]{opacity:0}
+.profile-overlay[hidden] .profile-sheet{transform:translateY(24px)}
+.banner-menu-popover{transition:opacity .16s,transform .16s,display .16s allow-discrete}
+.banner-menu-popover.hidden{opacity:0;transform:translateY(-6px)}
+@starting-style{
+.profile-overlay:not([hidden]),.tv-overlay:not([hidden]),.banner-menu-popover:not(.hidden){opacity:0}
+.profile-overlay:not([hidden]) .profile-sheet{transform:translateY(24px)}
+.banner-menu-popover:not(.hidden){transform:translateY(-6px)}
+}
+@media(prefers-reduced-motion:reduce){.profile-overlay,.tv-overlay,.profile-sheet,.banner-menu-popover,.balance-track i{transition:none}}
+
+/* ===== Manage groups ===== */
+#ownedGroupsList{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));align-items:start}
+.gcard{min-width:0;padding:14px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface-2)}
+.gcard header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.gcard-title{min-width:0}
+.gcard-title strong{display:block;overflow-wrap:anywhere;font-family:var(--font-display);font-size:1.15rem}
+.gcard-title span{color:var(--muted);font-size:.82rem}
+.gcard-title b{color:var(--ink);letter-spacing:.12em;user-select:all}
+.gcard-main,.gcard-more>div{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px;margin-top:12px}
+.gcard button{min-height:42px;padding-inline:6px}
+.gcard-more summary,#addGroupBox>summary{cursor:pointer;color:var(--green);font-weight:600}
+.gcard-more summary{margin-top:8px;padding:8px 0 0;font-size:.82rem}
+#addGroupBox{margin-top:14px;padding:14px;border:1px dashed var(--line-strong);border-radius:var(--r-m)}
+#addGroupBox .group-forms{margin:14px 0 0;padding:0;border:0}
+#groupMessage{display:none}
+.g-back{margin-bottom:12px}
+#groupManagementCard:has(#groupRosterSection:not(.hidden),#groupUsersSection:not(.hidden)) :is(#ownedGroupsList,#addGroupBox,#adminConsoleSection,#managedGroupsHeading){display:none}
+#groupRosterSection,#groupUsersSection{margin:0;padding:0;border:0}
+#adminRosterControls .row{grid-template-columns:minmax(0,1fr) auto}
+@media(max-width:700px){
+#groupManagementCard{padding:18px 14px}
+#adminConsoleSection .role-legend{display:none}
+#groupUsersList .group-users-table{display:block;min-width:0;border:0;background:none}
+#groupUsersList thead{display:none}
+#groupUsersList tbody{display:grid;gap:10px}
+#groupUsersList tr{display:block;padding:12px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface-2)}
+#groupUsersList td{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:4px 0;border:0}
+#groupUsersList td:nth-child(n+2)::before{color:var(--muted);font-size:.78rem}
+#groupUsersList td:nth-child(2)::before{content:"Group role"}
+#groupUsersList td:nth-child(3)::before{content:"App role"}
+#groupUsersList td:nth-child(4)::before{content:"Joined"}
+#groupUsersList td:nth-child(5)::before{content:"Action"}
+}
 </style>
   </head>
 
@@ -4288,19 +4225,19 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
             <div class="banner-menu-popover hidden" id="bannerMenu">
               <div class="banner-menu-user" id="signedInEmail"></div>
               <button type="button" class="banner-menu-item hidden" id="manageGroupsButton">
-                <span>Manage groups</span><span aria-hidden="true">→</span>
+                <span>Manage groups</span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg>
               </button>
               <button type="button" class="banner-menu-item" id="changePasswordButton">
-                <span>Change password</span><span aria-hidden="true">→</span>
+                <span>Change password</span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 11h12v9H6zM9 11V8a3 3 0 016 0v3"/></svg>
               </button>
               <button type="button" class="banner-menu-item" id="themeToggleButton">
-                <span id="themeToggleLabel">Theme: Auto</span><span aria-hidden="true">◐</span>
+                <span id="themeToggleLabel">Theme: Auto</span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18"/></svg>
               </button>
               <button type="button" class="banner-menu-item banner-menu-signout hidden" id="leaveGroupButton">
-                <span>Leave group</span><span aria-hidden="true">↩</span>
+                <span>Leave group</span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7l-5 5 5 5M4 12h16"/></svg>
               </button>
               <button type="button" class="banner-menu-item banner-menu-signout" id="signOutButton">
-                <span>Sign out</span><span aria-hidden="true">↗</span>
+                <span>Sign out</span><svg aria-hidden="true" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg>
               </button>
             </div>
           </div>
@@ -4605,25 +4542,16 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
                   <p class="empty">Choose players from the group roster.</p>
                 </div>
 
-                <div class="summary">
-                  <div class="stat">
-                    <span>Total buy-ins</span>
-                    <strong id="totalBuyins">$0.00</strong>
-                  </div>
-
-                  <div class="stat">
-                    <span>Total cash-outs</span>
-                    <strong id="totalCashouts">$0.00</strong>
-                  </div>
-
-                  <div class="stat">
-                    <span>Total expenses</span>
-                    <strong id="totalExpenses">$0.00</strong>
-                  </div>
-
-                  <div class="stat stat-key">
+                <div class="summary balance">
+                  <div class="stat-key">
                     <span>Difference</span>
                     <strong id="difference">$0.00</strong>
+                    <div class="balance-track" aria-hidden="true"><i id="balanceFill"></i></div>
+                  </div>
+                  <div class="balance-legend">
+                    <span>Buy-ins <b id="totalBuyins">$0.00</b></span>
+                    <span>Cash-outs <b id="totalCashouts">$0.00</b></span>
+                    <span>Expenses <b id="totalExpenses">$0.00</b></span>
                   </div>
                 </div>
 
@@ -4634,7 +4562,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
                 <div class="section-head">
                   <h3>Expenses</h3>
                   <span class="section-count" id="expenseCount"></span>
-                  <button type="button" class="secondary small" id="toggleExpensesButton" aria-expanded="true">Hide</button>
+                  <button type="button" class="secondary small" id="toggleExpensesButton" aria-expanded="false">Show</button>
                 </div>               
 
                 <div id="expenseAddForm">
@@ -4961,7 +4889,17 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
           </button>
         </div>
 
-        <div class="group-forms">
+        <div class="section-head">
+          <h3 id="managedGroupsHeading">Your groups</h3>
+        </div>
+
+        <div id="ownedGroupsList">
+          <div class="skeleton" aria-busy="true"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
+        </div>
+
+        <details id="addGroupBox">
+<summary>+ Create or join a group</summary>
+<div class="group-forms">
           <div class="row">
             <div>
               <label for="newGroupName">Create a group</label>
@@ -4989,15 +4927,11 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
           </div>
         </div>
 
-        <div class="section-head">
-          <h3 id="managedGroupsHeading">Your groups</h3>
-        </div>
-
-        <div id="ownedGroupsList">
-          <div class="skeleton" aria-busy="true"><div class="skeleton-row"></div><div class="skeleton-row"></div><div class="skeleton-row"></div></div>
-        </div>
+        </details>
 
         <div class="group-roster-section hidden" id="groupRosterSection">
+          <button type="button" class="ghost small g-back" data-g-back>&lsaquo; All groups</button>
+
           <div class="section-head">
             <div>
               <h3 id="manageRosterTitle">Player roster</h3>
@@ -5028,6 +4962,8 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         </div>
 
         <div class="group-users-section hidden" id="groupUsersSection">
+          <button type="button" class="ghost small g-back" data-g-back>&lsaquo; All groups</button>
+
           <div class="section-head">
             <div>
               <h3 id="manageUsersTitle">Group users</h3>
@@ -5201,7 +5137,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         toast.append(text, undo);
         region.appendChild(toast);
 
-        const timer = window.setTimeout(() => toast.remove(), duration);
+        const timer = window.setTimeout(() => { toast.animate({ opacity: 0, transform: "translateY(8px)" }, { duration: 180, fill: "forwards" }).onfinish = () => toast.remove(); }, duration);
 
         undo.addEventListener("click", async () => {
           window.clearTimeout(timer);
@@ -5239,7 +5175,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         }
 
         window.setTimeout(() => {
-          toast.remove();
+          toast.animate({ opacity: 0, transform: "translateY(8px)" }, { duration: 180, fill: "forwards" }).onfinish = () => toast.remove();
         }, TOAST_DURATIONS[type] ?? TOAST_DEFAULT_DURATION);
       }
 
@@ -5355,7 +5291,8 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
             closeActiveModal = null;
 
             document.removeEventListener("keydown", onKeydown, true);
-            backdrop.remove();
+            backdrop.style.pointerEvents = "none";
+            backdrop.animate({ opacity: 0 }, { duration: 160, fill: "forwards" }).onfinish = () => backdrop.remove();
             document.body.classList.remove("modal-open");
 
             if (previousFocus instanceof HTMLElement) previousFocus.focus();
@@ -6310,6 +6247,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         if (heading) heading.textContent = isSuperAdmin() ? "All groups" : "Your groups";
 
         if (managedGroups.length === 0) {
+          document.getElementById("addGroupBox").open = true;
           container.innerHTML = `
           <p class="empty">No groups are available to manage.</p>
         `;
@@ -6317,82 +6255,35 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         }
 
         container.innerHTML = managedGroups
-          .map(
-            (group) => `
-        <div class="owned-group-row">
-          <div>
-            <strong>${escapeHtml(group.name)}</strong>
-            <span class="group-code-text">Group code: ${escapeHtml(group.join_code)}</span>
+          .map((group) => {
+            const owner = group.owner_id === currentUser.id;
+            const manage = owner || isSuperAdmin();
+            const btn = (attr, label, cls = "secondary") =>
+              `<button type="button" class="${cls} small" ${attr}="${group.id}">${label}</button>`;
+            return `
+        <article class="gcard">
+          <header>
+            <div class="gcard-title">
+              <strong>${escapeHtml(group.name)}</strong>
+              <span class="group-code-text">Code <b>${escapeHtml(group.join_code)}</b></span>
+            </div>
+            ${owner ? btn("data-copy-group-code", "Copy", "ghost") : ""}
+          </header>
+          <div class="gcard-main">
+            ${manage ? btn("data-manage-roster", "Roster") : ""}
+            ${btn("data-manage-users", "Users")}
+            ${owner ? btn("data-show-group-qr", "Invite QR") : ""}
           </div>
-
-          <div class="owned-group-actions">
-            <button
-              type="button"
-              class="secondary small"
-              data-manage-users="${group.id}"
-            >
-              Users
-            </button>
-
-            ${
-              group.owner_id === currentUser.id
-                ? `<button
-              type="button"
-              class="ghost small"
-              data-copy-group-code="${group.id}"
-            >
-              Copy code
-            </button><button
-              type="button"
-              class="ghost small"
-              data-show-group-qr="${group.id}"
-            >
-              QR code
-            </button>`
-                : ""
-            }
-
-            ${
-              isSuperAdmin() || group.owner_id === currentUser.id
-                ? `
-            <button
-              type="button"
-              class="secondary small"
-              data-rename-group="${group.id}"
-            >
-              Rename
-            </button>
-
-            <button
-              type="button"
-              class="secondary small"
-              data-regenerate-code="${group.id}"
-            >
-              New code
-            </button>
-
-            <button
-              type="button"
-              class="secondary small"
-              data-manage-roster="${group.id}"
-            >
-              Roster
-            </button>
-
-            <button
-              type="button"
-              class="danger small"
-              data-delete-group="${group.id}"
-            >
-              Delete
-            </button>
-                `
-                : ""
-            }
-          </div>
-        </div>
-      `,
-          )
+          ${manage ? `<details class="gcard-more">
+            <summary>Group settings</summary>
+            <div>
+              ${btn("data-rename-group", "Rename")}
+              ${btn("data-regenerate-code", "New code")}
+              ${btn("data-delete-group", "Delete", "danger")}
+            </div>
+          </details>` : ""}
+        </article>`;
+          })
           .join("");
       }
 
@@ -7376,6 +7267,46 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         }
       }
 
+      function setHTML(el, html) {
+        if (el._html === html) return;
+        el._html = html;
+        el.innerHTML = html;
+      }
+
+      function smooth(fn) {
+        if (!document.startViewTransition || prefersReducedMotion()) return fn();
+        return document.startViewTransition(fn);
+      }
+
+      function renderRowsSmoothly() {
+        const rows = () => document.querySelectorAll("#gameEntries [data-player-row]");
+        const name = () => rows().forEach((r) => (r.style.viewTransitionName = `row-${r.dataset.playerRow}`));
+        name();
+        const t = smooth(() => { renderGameEntries(); name(); });
+        t?.finished.finally(() => rows().forEach((r) => (r.style.viewTransitionName = "")));
+      }
+
+      // Animates an element's height open or closed. apply() flips its real state.
+      function slide(el, open, apply) {
+        el._done?.();
+        if (prefersReducedMotion()) return apply();
+        if (open) apply();
+        const frames = [
+          { height: "0px", paddingTop: 0, paddingBottom: 0, opacity: 0 },
+          { height: `${el.offsetHeight}px`, opacity: 1 },
+        ];
+        el.style.overflow = "hidden";
+        const anim = el.animate(open ? frames : frames.reverse(),
+          { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)", fill: "forwards" });
+        el._done = () => {
+          el._done = null;
+          el.style.overflow = "";
+          if (!open) apply();
+          anim.cancel();
+        };
+        anim.onfinish = () => el._done?.();
+      }
+
       function renderGameEntries() {
         const container = document.getElementById("gameEntries");
         const editable = canEditActiveGame();
@@ -7391,17 +7322,17 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         }
 
         if (gameEntries.length === 0) {
-          container.innerHTML = `
+          setHTML(container, `
       <div class="empty-art-block">
         <div class="empty-art">${emptyArtSvg("chips")}</div>
         <p class="empty">Choose players from the group roster.</p>
       </div>
-    `;
+    `);
           trackRenderedAmounts();
           return;
         }
 
-        container.innerHTML = `
+        setHTML(container, `
     <div class="compact-list-head ${editable ? "" : "view-only"}">
       <span>Player</span>
       <span>Buy-in</span>
@@ -7550,7 +7481,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         })
         .join("")}
     </div>
-  `;
+  `);
         trackRenderedAmounts();
       }
 
@@ -7646,6 +7577,12 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
         // The card itself carries the balanced/off-balance colour so the
         // number keeps one weight and the state is readable at a glance.
         const differenceCard = differenceElement.closest(".stat-key");
+
+        const covered = totalCashouts + totalExpenseAmount();
+        document.getElementById("balanceFill").style.transform =
+          `scaleX(${totalBuyins > 0 ? Math.min(1, covered / totalBuyins) : 0})`;
+        differenceCard.dataset.state =
+          totalBuyins > 0 && Math.abs(difference) < 0.01 ? "balanced" : difference > 0 ? "over" : "short";
 
         const setOffBalance = (off) => {
           if (differenceCard) {
@@ -9260,14 +9197,6 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
 
         const insights = `
         <div class="leaderboard-insights">
-          <div class="leaderboard-insight">
-            <span>Leader</span>
-            <strong>
-              ${escapeHtml(mostProfitable.player_name)} ·
-              ${money(mostProfitable.net_result)}
-            </strong>
-          </div>
-
           <div class="leaderboard-insight">
             <span>Best session</span>
             <strong>
@@ -11019,7 +10948,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
 
       document.querySelectorAll(".workspace-tab").forEach((button) => {
         button.addEventListener("click", () => {
-          showPanel(button.dataset.panel);
+          smooth(() => showPanel(button.dataset.panel));
         });
       });
 
@@ -11081,7 +11010,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
             toNumber(entry.cashout) === toNumber(entry.editStartCashout)
           ) {
             entry.isEditing = false;
-            renderGameEntries();
+            renderRowsSmoothly();
             return true;
           }
 
@@ -11134,8 +11063,8 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
             live.isEditing = false;
           }
 
+          renderRowsSmoothly();
           await saveGame(false);
-          renderGameEntries();
           updateGameTotals();
           saveDraft();
           markDraftSaved();
@@ -11256,13 +11185,8 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
           const expanded = row.getAttribute("aria-expanded") === "true";
           const playerId = row.dataset.lbPlayer || null;
 
-          if (expanded) {
-            expandedLeaderboardPlayerId = null;
-            row.setAttribute("aria-expanded", "false");
-          } else {
-            expandedLeaderboardPlayerId = playerId;
-            row.setAttribute("aria-expanded", "true");
-          }
+          expandedLeaderboardPlayerId = expanded ? null : playerId;
+          slide(row.nextElementSibling, !expanded, () => row.setAttribute("aria-expanded", String(!expanded)));
         });
 
       document
@@ -11358,7 +11282,7 @@ button.compact-player-name{display:flex;align-items:center;gap:10px}
                   : entry.editStartCashout,
             }));
 
-            renderGameEntries();
+            renderRowsSmoothly();
             return;
           }
 
@@ -11518,7 +11442,8 @@ document
         .addEventListener("click", () => {
           const fields = document.getElementById("gameSetupFields");
 
-          setGameSetupCollapsed(!fields.classList.contains("hidden"));
+          const open = fields.classList.contains("hidden");
+          slide(fields, open, () => setGameSetupCollapsed(!open));
         });
 
       document
@@ -11570,9 +11495,10 @@ document
 
           const isHidden = details.classList.contains("hidden");
 
-          details.classList.toggle("hidden", !isHidden);
-          gameButton.setAttribute("aria-expanded", isHidden ? "true" : "false");
-          arrow.textContent = isHidden ? "Hide" : "Show";
+          const open = gameButton.getAttribute("aria-expanded") !== "true";
+          slide(details, open, () => details.classList.toggle("hidden", !open));
+          gameButton.setAttribute("aria-expanded", String(open));
+          arrow.textContent = open ? "Hide" : "Show";
         });
 
       document
@@ -11698,40 +11624,23 @@ document
         }
 
         list.innerHTML = `
-          <div class="group-users-table-wrap admin-console-table-wrap">
-            <table class="group-users-table admin-console-table">
-              <thead>
-                <tr>
-                  <th>User</th>
-                  <th>PokerVault Role</th>
-                  <th>Action</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${admins.map((user) => {
-                  const isMe = user.user_id === currentUser?.id;
-                  const role = user.role === "super_admin" ? "Super Admin" : "Admin";
-                  const roleClass = user.role === "super_admin" ? "app-role-super" : "app-role-admin";
-                  const action =
-                    user.role === "admin"
-                      ? `<button type="button" class="secondary small" data-console-remove-admin="${escapeHtml(user.user_id)}">Remove admin</button>`
-                      : "—";
-                  return `
-                    <tr>
-                      <td class="group-user-email admin-console-user">
-                        <strong>${escapeHtml(user.email || "Unknown email")}</strong>
-                        <span class="admin-console-role-mobile ${roleClass}">${role}${isMe ? " · You" : ""}</span>
-                      </td>
-                      <td class="admin-console-role-desktop">
-                        <span class="app-role-badge ${roleClass}">${role}${isMe ? " (You)" : ""}</span>
-                      </td>
-                      <td class="admin-console-action">${action}</td>
-                    </tr>
-                  `;
-                }).join("")}
-              </tbody>
-            </table>
-          </div>
+          <ul class="admin-list-rows">
+            ${admins.map((user) => {
+              const email = escapeHtml(user.email || "Unknown email");
+              const role = user.role === "super_admin" ? "Super Admin" : "Admin";
+              const you = user.user_id === currentUser?.id ? " (you)" : "";
+              return `
+                <li>
+                  <div class="admin-who">
+                    <strong title="${email}">${email}</strong>
+                    <span>${role}${you}</span>
+                  </div>
+                  ${user.role === "admin"
+                    ? `<button type="button" class="secondary small" aria-label="Remove admin access for ${email}" data-console-remove-admin="${escapeHtml(user.user_id)}">Remove</button>`
+                    : ""}
+                </li>`;
+            }).join("")}
+          </ul>
         `;
 
         list.querySelectorAll("[data-console-remove-admin]").forEach((button) => {
@@ -11788,10 +11697,14 @@ document
           toggle.textContent = collapsed ? "Show" : "Hide";
           toggle.setAttribute("aria-expanded", String(!collapsed));
         };
-        setCollapsed(window.matchMedia("(max-width: 640px)").matches);
-        toggle.addEventListener("click", () =>
-          setCollapsed(!section.classList.contains("collapsed")),
-        );
+        setCollapsed(true);
+        toggle.addEventListener("click", () => {
+          const open = toggle.getAttribute("aria-expanded") !== "true";
+          toggle.setAttribute("aria-expanded", String(open));
+          toggle.textContent = open ? "Hide" : "Show";
+          ["expenseAddForm", "expenseList"].forEach((id) =>
+            slide(document.getElementById(id), open, () => setCollapsed(!open)));
+        });
       }
 
       // Tournament format: tap Out as players bust. Finishing places come from
@@ -12247,7 +12160,7 @@ document
         document.getElementById("themeToggleButton")?.addEventListener("click", () => {
           const next = MODES[(MODES.indexOf(readMode()) + 1) % MODES.length];
           try { localStorage.setItem(KEY, next); } catch {}
-          applyTheme();
+          smooth(applyTheme);
         });
         media.addEventListener?.("change", applyTheme);
         applyTheme();
@@ -13152,6 +13065,12 @@ document
 
         await deliverShareImage(canvas, `standings-${todayForInput()}.png`, `${groupName} standings`);
       }
+
+      document.getElementById("groupManagementCard").addEventListener("click", (event) => {
+        if (!event.target.closest("[data-g-back]")) return;
+        ["groupRosterSection", "groupUsersSection"].forEach((id) =>
+          document.getElementById(id).classList.add("hidden"));
+      });
 
       document.getElementById("shareImageButton")?.addEventListener("click", shareSettlementImage);
 
